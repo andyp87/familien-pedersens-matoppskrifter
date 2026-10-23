@@ -27,6 +27,19 @@
   status = 200
   force = true
 
+# Skjermet locationarkiv: samme Worker/DB som før, under nineofive.no.
+[[redirects]]
+  from = "/location-VitusApotek"
+  to = "https://nineofive-location-vitusapotek-2026.anders-9c2.workers.dev/location-VitusApotek"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/location-VitusApotek/*"
+  to = "https://nineofive-location-vitusapotek-2026.anders-9c2.workers.dev/location-VitusApotek/:splat"
+  status = 200
+  force = true
+
 # ─── Castport (selvdriftet på Cloudflare siden 1. september 2026) ─────────────
 # All Castport-trafikk proxyes til Cloudflare-workeren. status = 200 er usynlig
 # videresending: adressen i nettleseren forblir nineofive.no.
