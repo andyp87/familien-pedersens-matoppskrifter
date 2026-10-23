@@ -12,6 +12,21 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# ─── Skjermet Vitus-callsheet ────────────────────────────────────────────────
+# Egen Worker/DB håndhever lesetilgang, noindex/no-store og automatisk utløp.
+# Bevar denne avgrensede ruten ved senere hovedsidepublisering.
+[[redirects]]
+  from = "/callsheet-VitusApotek"
+  to = "https://nineofive-callsheet-vitusapotek-2026.anders-9c2.workers.dev/callsheet-VitusApotek"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/callsheet-VitusApotek/*"
+  to = "https://nineofive-callsheet-vitusapotek-2026.anders-9c2.workers.dev/callsheet-VitusApotek/:splat"
+  status = 200
+  force = true
+
 # ─── Castport (selvdriftet på Cloudflare siden 1. september 2026) ─────────────
 # All Castport-trafikk proxyes til Cloudflare-workeren. status = 200 er usynlig
 # videresending: adressen i nettleseren forblir nineofive.no.
