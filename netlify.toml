@@ -80,6 +80,18 @@
   force = true
 
 
+# ─── Delingssider (Bedrift/Nineofive-Deling) ─────────────────────────────────
+# Sider som deles med kunder, locations, leverandører og stab bor på en egen
+# Netlify-site (nineofive-del) og publiseres derfra, ikke fra dette repoet.
+# Én fast regel: nye sider krever ingen endring her. status 200 = adressen i
+# nettleseren forblir nineofive.no. Ingen oversikt over sidene finnes noe sted.
+[[redirects]]
+  from = "/del/*"
+  to = "https://nineofive-del.netlify.app/del/:splat"
+  status = 200
+  force = true
+
+
 # ─── Interne filer skal ikke serveres ─────────────────────────────────────────
 # Netlify publiserer repo-roten, så ALT som ligger i repoet er ellers lesbart
 # på nineofive.no. 13. oktober 2026 var både HANDOVER.md, audits/ og
