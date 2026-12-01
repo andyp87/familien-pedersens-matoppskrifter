@@ -27,6 +27,20 @@
   status = 200
   force = true
 
+# ─── Skjermet Kongsberg-dagsplan (We are KONGSBERG, 1.–4.12.2026) ───────────
+# Egen Worker håndhever lesetoken, noindex/no-store og utløp 31.12.2026.
+[[redirects]]
+  from = "/callsheet-WeAreKongsberg"
+  to = "https://nineofive-callsheet-wearekongsberg-2026.anders-9c2.workers.dev/callsheet-WeAreKongsberg"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/callsheet-WeAreKongsberg/*"
+  to = "https://nineofive-callsheet-wearekongsberg-2026.anders-9c2.workers.dev/callsheet-WeAreKongsberg/:splat"
+  status = 200
+  force = true
+
 # Skjermet locationarkiv: samme Worker/DB som før, under nineofive.no.
 [[redirects]]
   from = "/location-VitusApotek"
