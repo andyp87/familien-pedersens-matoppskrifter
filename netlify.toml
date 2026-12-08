@@ -27,6 +27,22 @@
   status = 200
   force = true
 
+# ─── Nett-timeliste for crew (Nineofive-Hub/timeliste, eget Netlify-nettsted) ──
+# Crew-lenker: nineofive.no/timeliste/#<token>. Admin: nineofive.no/timeliste/admin/.
+# Nettstedet har egne headere (CSP, no-store, noindex). Ingen Google- eller AI-nøkler der.
+# Må stå før /assets/* og /api/*, som går til Castport.
+[[redirects]]
+  from = "/timeliste"
+  to = "https://nineofive-timeliste.netlify.app/timeliste/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/timeliste/*"
+  to = "https://nineofive-timeliste.netlify.app/timeliste/:splat"
+  status = 200
+  force = true
+
 # ─── Skjermet Kongsberg-dagsplan (We are KONGSBERG, 1.–4.12.2026) ───────────
 # Egen Worker håndhever lesetoken, noindex/no-store og utløp 31.12.2026.
 [[redirects]]
