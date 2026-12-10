@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anders Martin Pedersen — regi og klipp | Nineofive</title>
+<meta name="description" content="Et utvalg reklamefilmer med regi og klipp av Anders Martin Pedersen, Nineofive.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Open+Sans:wght@400..700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --papir:#f6f4f3; --blekk:#1a1315; --dus:#6b5f5d; --strek:#ddd3cf; --flate:#efebea;
+    --rod:#a80014; --rod-dyp:#6e000d;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Open Sans","Helvetica Neue",Arial,sans-serif;
+    --mono:"Spline Sans Mono",ui-monospace,monospace;
+    --side:clamp(1.25rem,4vw,3.5rem);
+    --ut:cubic-bezier(.23,1,.32,1);
+  }
+  html{scrollbar-color:var(--rod) var(--papir)}
+  body{background:var(--papir);color:var(--blekk);font-family:var(--sans);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:var(--rod);color:var(--papir)}
+  a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+  :focus-visible{outline:2px solid var(--rod);outline-offset:3px}
+  .side{padding-inline:var(--side)}
+  .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+
+  header.topp{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.1rem}
+  header .logo{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;font-size:1.5rem;line-height:1;text-decoration:none}
+  header .kontakt{text-decoration:none;border:1px solid var(--blekk);padding:.45rem .9rem;border-radius:999px;font-size:.92rem;transition:background .2s,color .2s,transform .16s var(--ut)}
+  header .kontakt:active{transform:scale(.97)}
+
+  .intro{padding-block:clamp(3rem,11vh,7rem) clamp(2.25rem,6vh,4rem);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1.5rem 3rem}
+  .intro h1{font-family:var(--serif);font-weight:700;letter-spacing:-.025em;line-height:1;font-size:clamp(2.6rem,7.4vw,5.5rem);text-wrap:balance}
+  .intro p{margin-top:1.25rem;font-size:clamp(1.1rem,1.9vw,1.4rem);line-height:1.35;letter-spacing:-.01em;max-width:32ch;text-wrap:pretty}
+  .intro .antall{color:var(--dus);padding-bottom:.4rem;white-space:nowrap}
+  @media (max-width:700px){.intro{grid-template-columns:1fr}}
+
+  .filmer{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.75rem,3.2vw,3rem) clamp(1rem,2vw,1.75rem);padding-bottom:clamp(4rem,10vh,7rem)}
+  @media (max-width:1000px){.filmer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.filmer{grid-template-columns:1fr}}
+  .film a{display:block;text-decoration:none}
+  .film .bilde{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:var(--flate)}
+  .film img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ut)}
+  .film .spill{position:absolute;left:.85rem;bottom:.85rem;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--rod);display:grid;place-items:center;opacity:0;transform:scale(.92);transition:opacity .2s var(--ut),transform .2s var(--ut)}
+  .film .spill svg{width:.85rem;height:.85rem;margin-left:.12rem;fill:var(--papir)}
+  .film .info{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-top:.75rem}
+  .film .kunde{font-weight:600;letter-spacing:-.005em}
+  .film .tittel{color:var(--dus)}
+  .film .tid{color:var(--dus);flex:none}
+  .film a:active .bilde{transform:scale(.99)}
+  .film .bilde{transition:transform .16s var(--ut)}
+  .film a:focus-visible .spill{opacity:1;transform:none}
+  @media (hover:hover) and (pointer:fine){
+    header .kontakt:hover{background:var(--blekk);color:var(--papir)}
+    .film a:hover img{transform:scale(1.03)}
+    .film a:hover .spill{opacity:1;transform:none}
+    .film a:hover .kunde{color:var(--rod)}
+  }
+
+  footer{border-top:1px solid var(--blekk);padding-block:clamp(2.5rem,7vh,4.5rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem 3rem;align-items:end}
+  footer h2{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1.05;font-size:clamp(1.8rem,4vw,3rem)}
+  footer h2 a{text-decoration:none}
+  footer .linjer{display:grid;gap:.35rem;color:var(--dus);text-align:right}
+  @media (hover:hover) and (pointer:fine){footer h2 a:hover{color:var(--rod)}}
+  @media (max-width:700px){footer{grid-template-columns:1fr}footer .linjer{text-align:left}}
+
+  /* Visning: filmen på samme lyse flate, med forrige og neste */
+  dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--papir);color:var(--blekk);overflow:auto}
+  dialog::backdrop{background:var(--papir)}
+  dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:inn .25s var(--ut)}
+  @keyframes inn{from{opacity:0}}
+  .v-topp{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem var(--side)}
+  .knapp{font:inherit;color:inherit;background:none;border:1px solid var(--blekk);border-radius:999px;padding:.45rem .9rem;font-size:.92rem;cursor:pointer;transition:background .2s,color .2s,transform .16s var(--ut)}
+  .knapp:active{transform:scale(.97)}
+  .v-scene{display:grid;place-items:center;padding-inline:var(--side);min-height:0}
+  .v-ramme{width:min(100%,calc((100dvh - 13rem) * 16 / 9));aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--flate)}
+  .v-ramme iframe{width:100%;height:100%;border:0;display:block}
+  .v-bunn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;padding:1.1rem var(--side) 1.4rem}
+  .v-tekst{text-align:center;min-width:0}
+  .v-tekst b{font-family:var(--serif);font-weight:700;font-size:clamp(1.15rem,2.2vw,1.6rem);letter-spacing:-.015em;line-height:1.15;display:block}
+  .v-tekst span{color:var(--dus)}
+  @media (hover:hover) and (pointer:fine){.knapp:hover{background:var(--blekk);color:var(--papir)}}
+  @media (prefers-reduced-motion:reduce){
+    dialog[open]{animation:none}
+    .film img,.film .spill,.film .bilde{transition:none}
+    .film a:hover img{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topp side">
+  <a class="logo" href="https://nineofive.no">Nineofive</a>
+  <a class="kontakt" href="mailto:anders@nineofive.no">anders@nineofive.no</a>
+</header>
+
+<main class="side">
+  <section class="intro">
+    <div>
+      <h1>Anders Martin Pedersen</h1>
+      <p>Regi og klipp. Et utvalg reklamefilmer.</p>
+    </div>
+    <div class="mono antall" id="antall"></div>
+  </section>
+
+  <ul class="filmer" id="filmer"></ul>
+</main>
+
+<footer class="side">
+  <h2><a href="mailto:anders@nineofive.no">anders@nineofive.no</a></h2>
+  <div class="linjer">
+    <span>Anders Martin Pedersen, regissør</span>
+    <span>Nineofive AS, Oslo</span>
+  </div>
+</footer>
+
+<dialog id="visning" aria-labelledby="v-kunde">
+  <div class="v-topp">
+    <span class="mono" id="v-teller"></span>
+    <button class="knapp" id="v-lukk" type="button">Lukk</button>
+  </div>
+  <div class="v-scene"><div class="v-ramme" id="v-ramme"></div></div>
+  <div class="v-bunn">
+    <button class="knapp" id="v-forrige" type="button" aria-label="Forrige film">Forrige</button>
+    <div class="v-tekst"><b id="v-kunde"></b><span id="v-tittel"></span></div>
+    <button class="knapp" id="v-neste" type="button" aria-label="Neste film">Neste</button>
+  </div>
+</dialog>
+
+<script>
+  /* Rekkefølgen er satt for å vise bredde: kundene veksler. Bytt om på linjene for å endre den. */
+  var FILMER = [
+    { id: "386304359", kunde: "NAF", tittel: "Profilfilm", tid: "1:00" },
+    { id: "356838118", kunde: "Burger King", tittel: "Whopper Inferno", tid: "0:45" },
+    { id: "224070604", kunde: "Mercedes-Benz", tittel: "CLA", tid: "2:25" },
+    { id: "224073160", kunde: "Help", tittel: "The Lawyer, episode 1", tid: "1:07" },
+    { id: "314736929", kunde: "Fagforbundet", tittel: "", tid: "0:45" },
+    { id: "356646230", kunde: "Suzuki", tittel: "Høst 2019", tid: "0:20" },
+    { id: "163810633", kunde: "OBOS", tittel: "", tid: "0:39" },
+    { id: "421603190", kunde: "NAF", tittel: "Sommer 2020", tid: "0:45" },
+    { id: "224074234", kunde: "Mercedes-Benz", tittel: "Winter Experience", tid: "0:34" },
+    { id: "224073189", kunde: "Help", tittel: "The Lawyer, episode 2", tid: "0:55" },
+    { id: "163810627", kunde: "OBOS", tittel: "", tid: "1:26" },
+    { id: "353525947", kunde: "Suzuki", tittel: "Vår 2019", tid: "0:20" },
+    { id: "224073213", kunde: "Help", tittel: "The Lawyer, episode 3", tid: "0:57" },
+    { id: "258099945", kunde: "OBOS", tittel: "OL", tid: "0:26" },
+    { id: "224073242", kunde: "Help", tittel: "The Lawyer, episode 4", tid: "1:02" },
+    { id: "224073291", kunde: "Help", tittel: "The Lawyer, episode 6", tid: "1:26" }
+  ];
+
+  var liste = document.getElementById("filmer");
+  var visning = document.getElementById("visning");
+  var ramme = document.getElementById("v-ramme");
+  var aktiv = 0;
+
+  function tosifret(n) { return (n < 10 ? "0" : "") + n; }
+
+  document.getElementById("antall").textContent = FILMER.length + " filmer";
+
+  FILMER.forEach(function (f, i) {
+    var li = document.createElement("li");
+    li.className = "film";
+    var navn = f.kunde + (f.tittel ? ", " + f.tittel : "");
+    li.innerHTML =
+      '<a href="https://vimeo.com/' + f.id + '" aria-label="Spill av ' + navn + '">' +
+        '<span class="bilde"><img src="/regi/' + f.id + '.jpg" alt="" width="960" height="540" ' + (i > 5 ? 'loading="lazy" ' : "") + 'decoding="async">' +
+        '<span class="spill" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M1 .6v10.8a.6.6 0 0 0 .9.5l8-5.4a.6.6 0 0 0 0-1l-8-5.4A.6.6 0 0 0 1 .6Z"/></svg></span></span>' +
+        '<span class="info"><span><span class="kunde">' + f.kunde + '</span>' + (f.tittel ? ' <span class="tittel">' + f.tittel + "</span>" : "") + "</span>" +
+        '<span class="mono tid">' + f.tid + "</span></span>" +
+      "</a>";
+    li.querySelector("a").addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      vis(i);
+      if (!visning.open) visning.showModal();
+    });
+    liste.appendChild(li);
+  });
+
+  function vis(i) {
+    aktiv = (i + FILMER.length) % FILMER.length;
+    var f = FILMER[aktiv];
+    ramme.innerHTML =
+      '<iframe src="https://player.vimeo.com/video/' + f.id + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1&color=a80014" ' +
+      'title="' + f.kunde + (f.tittel ? ", " + f.tittel : "") + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    document.getElementById("v-kunde").textContent = f.kunde;
+    document.getElementById("v-tittel").textContent = f.tittel;
+    document.getElementById("v-teller").textContent = tosifret(aktiv + 1) + " / " + tosifret(FILMER.length);
+  }
+
+  document.getElementById("v-lukk").addEventListener("click", function () { visning.close(); });
+  document.getElementById("v-forrige").addEventListener("click", function () { vis(aktiv - 1); });
+  document.getElementById("v-neste").addEventListener("click", function () { vis(aktiv + 1); });
+  visning.addEventListener("close", function () { ramme.innerHTML = ""; });
+  visning.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") vis(aktiv + 1);
+    if (e.key === "ArrowLeft") vis(aktiv - 1);
+  });
+</script>
+</body>
+</html>
