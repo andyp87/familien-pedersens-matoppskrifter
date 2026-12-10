@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Besøkslogg, regi | Nineofive</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Open+Sans:wght@400..700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--papir:#f6f4f3;--blekk:#1a1315;--dus:#6b5f5d;--strek:#ddd3cf;--rod:#a80014;
+    --serif:"Fraunces",Georgia,serif;--sans:"Open Sans",Arial,sans-serif;--mono:"Spline Sans Mono",ui-monospace,monospace;
+    --side:clamp(1.25rem,4vw,3.5rem)}
+  body{background:var(--papir);color:var(--blekk);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;padding:1.1rem var(--side) 4rem}
+  a{color:inherit;text-underline-offset:.22em}
+  :focus-visible{outline:2px solid var(--rod);outline-offset:3px}
+  .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+  header{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  header a{font-family:var(--serif);font-weight:700;font-size:1.5rem;line-height:1;text-decoration:none}
+  h1{font-family:var(--serif);font-weight:700;letter-spacing:-.025em;line-height:1;font-size:clamp(2.2rem,6vw,4rem);margin-top:clamp(2.5rem,8vh,5rem)}
+  .status{margin-top:1rem;max-width:52ch;color:var(--dus)}
+  h2{font-family:var(--serif);font-weight:700;letter-spacing:-.015em;font-size:1.5rem;margin:clamp(2.5rem,6vh,4rem) 0 .75rem}
+  table{width:100%;max-width:60rem;border-collapse:collapse;border-top:1px solid var(--blekk)}
+  th,td{text-align:left;padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--strek);vertical-align:baseline}
+  th{color:var(--dus);font-weight:400}
+  td.tall,th.tall{text-align:right;padding-right:0;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  td.tid{font-family:var(--mono);font-size:.85rem;white-space:nowrap;color:var(--dus)}
+  .besok td{color:var(--dus)}
+  [hidden]{display:none}
+</style>
+</head>
+<body>
+<header>
+  <a href="/regi/">Nineofive</a>
+  <span class="mono" id="oppdatert"></span>
+</header>
+
+<h1>Besøkslogg, regi</h1>
+<p class="status" id="status">Henter loggen …</p>
+
+<section id="innhold" hidden>
+  <h2>Per film</h2>
+  <table>
+    <thead><tr><th>Film</th><th class="tall">Åpnet</th></tr></thead>
+    <tbody id="perfilm"></tbody>
+  </table>
+
+  <h2>Siste hendelser</h2>
+  <table>
+    <thead><tr><th>Tid</th><th>Lenke</th><th>Hendelse</th></tr></thead>
+    <tbody id="hendelser"></tbody>
+  </table>
+</section>
+
+<script>
+  var NAVN = {
+    "386304359": "NAF, Profilfilm", "224070604": "Mercedes-Benz, CLA", "224073160": "Help, The Lawyer, episode 1",
+    "314736929": "Fagforbundet", "356646230": "Suzuki, Høst 2019", "356838118": "Burger King, Whopper Inferno",
+    "163810633": "OBOS (0:39)", "421603190": "NAF, Sommer 2020", "224074234": "Mercedes-Benz, Winter Experience",
+    "224073189": "Help, The Lawyer, episode 2", "163810627": "OBOS (1:26)", "353525947": "Suzuki, Vår 2019",
+    "224073213": "Help, The Lawyer, episode 3", "258099945": "OBOS, OL", "224073242": "Help, The Lawyer, episode 4",
+    "224073291": "Help, The Lawyer, episode 6", "258098183": "OBOS, OL-spons"
+  };
+  var melding = document.getElementById("status");
+
+  /* Denne nettleseren er eierens: regi-siden hopper over logging herfra. */
+  try { localStorage.setItem("regi-ikke-logg", "1"); } catch (e) {}
+
+  function celle(tr, tekst, klasse) {
+    var td = document.createElement("td");
+    td.textContent = tekst;
+    if (klasse) td.className = klasse;
+    tr.appendChild(td);
+  }
+
+  /* Innloggingen deles med kokeboka, som ligger på samme domene. */
+  function token() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!/^sb-.*-auth-token$/.test(k)) continue;
+        var s = JSON.parse(localStorage.getItem(k));
+        if (s && s.access_token && (!s.expires_at || s.expires_at * 1000 > Date.now())) return s.access_token;
+      }
+    } catch (e) {}
+    return "";
+  }
+
+  function vis(rader) {
+    if (!rader.length) {
+      melding.textContent = "Ingen besøk er logget ennå. Ser du dette etter at noen har vært inne, har ikke kontoen din lesetilgang.";
+      return;
+    }
+    var tid = new Intl.DateTimeFormat("nb-NO", { timeZone: "Europe/Oslo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    var antall = {}, besok = 0;
+    var hendelser = document.getElementById("hendelser");
+    rader.forEach(function (r) {
+      var erBesok = r.film === "besok";
+      if (erBesok) besok++; else antall[r.film] = (antall[r.film] || 0) + 1;
+      var tr = document.createElement("tr");
+      if (erBesok) tr.className = "besok";
+      celle(tr, tid.format(new Date(r.tid)), "tid");
+      celle(tr, r.lenke || "uten navn");
+      celle(tr, erBesok ? "Åpnet siden" : "Spilte " + (NAVN[r.film] || r.film));
+      hendelser.appendChild(tr);
+    });
+    var perfilm = document.getElementById("perfilm");
+    Object.keys(antall).sort(function (a, b) { return antall[b] - antall[a]; }).forEach(function (id) {
+      var tr = document.createElement("tr");
+      celle(tr, NAVN[id] || id);
+      celle(tr, String(antall[id]), "tall");
+      perfilm.appendChild(tr);
+    });
+    melding.textContent = besok + " besøk på siden og " + (rader.length - besok) + " avspillinger. Dine egne klikk fra denne nettleseren logges ikke.";
+    document.getElementById("innhold").hidden = false;
+    document.getElementById("oppdatert").textContent = "Oppdatert " + tid.format(new Date());
+  }
+
+  var t = token();
+  if (!t) {
+    melding.innerHTML = 'Du er ikke innlogget. Åpne <a href="/kokebok/">kokeboka</a>, logg inn, og last denne siden på nytt.';
+  } else {
+    fetch("/.netlify/functions/regi-logg", { headers: { Authorization: "Bearer " + t }, cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 401) throw new Error("innlogging");
+        if (!r.ok) throw new Error("server");
+        return r.json();
+      })
+      .then(vis)
+      .catch(function (e) {
+        melding.innerHTML = e.message === "innlogging"
+          ? 'Innloggingen er utløpt. Åpne <a href="/kokebok/">kokeboka</a> og last denne siden på nytt.'
+          : "Loggen kunne ikke hentes akkurat nå. Prøv igjen om litt.";
+      });
+  }
+</script>
+</body>
+</html>

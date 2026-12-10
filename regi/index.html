@@ -182,9 +182,21 @@
     liste.appendChild(li);
   });
 
+  /* Besøkslogg: bare hva som åpnes og når, pluss navnet i en personlig lenke (?g=navn).
+     Ingen cookies. Eierens egen nettleser og lokal testing logges ikke. */
+  var lenke = (new URLSearchParams(location.search).get("g") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24);
+  function logg(film) {
+    try {
+      if (!/(^|\.)nineofive\.no$/.test(location.hostname) || localStorage.getItem("regi-ikke-logg")) return;
+      navigator.sendBeacon("/.netlify/functions/regi-logg", JSON.stringify({ film: film, lenke: lenke }));
+    } catch (e) {}
+  }
+  logg("besok");
+
   function vis(i) {
     aktiv = (i + FILMER.length) % FILMER.length;
     var f = FILMER[aktiv];
+    logg(f.id);
     ramme.innerHTML =
       '<iframe src="https://player.vimeo.com/video/' + f.id + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1&color=a80014" ' +
       'title="' + f.kunde + (f.tittel ? ", " + f.tittel : "") + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
